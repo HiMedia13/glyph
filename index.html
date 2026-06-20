@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Glyph · 예시로 정규식을 합성하다</title>
+<meta name="description" content="양성/음성 예시 몇 개로 통과하는 최소 정규식을 합성하고, NFA→DFA→최소화 DFA가 살아 움직이는 걸 본다. 의존성 0, API키 0." />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header>
+  <h1>◌ Glyph</h1>
+  <p class="tag">예시 몇 개를 주면 — <b>그걸 통과시키는 가장 짧은 정규식</b>을 찾아내고, 그 정규식의 <b>DFA가 살아 움직이는</b> 걸 보여줍니다. 의존성 0 · API키 0 · 전부 브라우저에서.</p>
+</header>
+
+<main>
+  <section class="panel left">
+    <div class="row">
+      <select id="preset" aria-label="프리셋 퍼즐"></select>
+      <button id="load" class="ghost">불러오기</button>
+    </div>
+    <p id="blurb" class="blurb"></p>
+
+    <label class="lbl ok">✓ 이 문자열들은 <b>통과</b> (한 줄에 하나, 빈 줄 = ε)</label>
+    <textarea id="pos" spellcheck="false" rows="6"></textarea>
+
+    <label class="lbl no">✗ 이 문자열들은 <b>거부</b></label>
+    <textarea id="neg" spellcheck="false" rows="6"></textarea>
+
+    <div class="row">
+      <button id="synth" class="primary">⚙ 정규식 합성</button>
+      <button id="cancel" class="ghost">취소</button>
+    </div>
+    <p id="meta" class="meta"></p>
+  </section>
+
+  <section class="panel right">
+    <div class="resultbar">
+      <span class="rlabel">합성된 정규식</span>
+      <code id="regex" class="regex">—</code>
+    </div>
+
+    <div id="dfa" class="dfa-host"><div class="hint">예시로 정규식을 합성하면 여기 DFA가 살아납니다.</div></div>
+
+    <div id="runner" class="runner disabled">
+      <label class="lbl">문자열을 DFA에 통과시켜 보기</label>
+      <div class="row">
+        <input id="input" placeholder="예: aab" spellcheck="false" />
+        <button id="run" class="ghost">즉시 판정</button>
+        <button id="play" class="primary">▶ 스텝 재생</button>
+      </div>
+      <div id="verdict" class="verdict"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>UCS로 <b>최소 비용 정규식</b>을 보장 · 후보는 <b>언어 동치(최소 DFA)</b>로 중복제거</span>
+  <a href="https://github.com/HiMedia13/glyph">GitHub</a>
+</footer>
+
+<script type="module" src="src/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "glyph-regex-synth",
+  "version": "0.1.0",
+  "description": "Watch a regex appear from examples, then watch the DFA come alive. Program synthesis + automata, zero dependencies, zero API keys.",
+  "type": "module",
+  "scripts": {
+    "test": "node test/run.js"
+  },
+  "license": "MIT",
+  "keywords": ["regex", "program-synthesis", "automata", "dfa", "nfa", "visualization", "puzzle"]
+}
