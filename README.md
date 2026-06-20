@@ -7,11 +7,11 @@ string *walk the automaton* state by state.
 
 No dependencies. No API keys. No build step. Everything runs in the browser.
 
-![Glyph synthesizing “ends with b”](docs/demo-ends-with-b.png)
+![Glyph live demo — synthesize a regex from examples, then watch a string walk the DFA](docs/demo.gif)
 
-> From the examples on the left, Glyph searched **37 candidate languages in 20 ms**
-> and returned `/^.*b$/`, then drew its 2‑state minimal DFA. Type a string and it
-> lights up the path.
+> Live: from the `contains “ab”` examples, Glyph synthesizes `/^.*ab.*$/`, draws its
+> 3‑state minimal DFA, then steps the string `baabab` through it — lighting up each
+> state as a character is read, ending on the accepting state `q2`.
 
 ---
 
@@ -33,11 +33,12 @@ then shows the **automata theory** underneath, animated.
   Moore minimization are implemented from scratch and visualized — the picture is
   the actual minimized DFA, and the highlighted walk is the actual run.
 
-![Glyph synthesizing “contains ab”](docs/demo-contains-ab.png)
+![Glyph synthesizing “ends with b”](docs/demo-ends-with-b.png)
 
-> The hardest built‑in puzzle: `/^.*ab.*$/`, found after exploring **7,175
-> candidate languages**, compiled from a **12‑state NFA → 7‑state DFA → 3‑state
-> minimal DFA** (`q0 →a q1 →b q2`, with `q2` absorbing on `Σ`).
+> A simpler case: from the `ends with “b”` examples, Glyph searched **37 candidate
+> languages in 20 ms** and returned `/^.*b$/`, compiled to a 2‑state minimal DFA.
+> (The hardest built‑in puzzle, `contains “ab”` above, takes ~7,175 candidate
+> languages and a 12‑state NFA → 7‑state DFA → 3‑state minimal DFA.)
 
 ---
 
